@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>kwant</Name>
+  <Repository>ghcr.io/alexsergivan/kwnt:latest</Repository>
+  <Registry>https://github.com/alexsergivan/kwant/pkgs/container/kwnt</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/alexsergivan/kwant/issues</Support>
+  <Project>https://kwant.si</Project>
+  <ReadMe>https://kwant.si/docs/install</ReadMe>
+  <TemplateURL>https://raw.githubusercontent.com/alexsergivan/unraid-templates/main/kwant.xml</TemplateURL>
+  <Overview>kwant is an open-source (AGPL-3.0), self-hosted team of AI bots in a single Rust binary with SQLite, an open-source alternative to Grok Bot, Claude Duet and OpenAI Dots. Bots hand work to each other with an @mention, run scheduled routines, use MCP tools and ask for your approval before risky steps. Isolated spaces keep work and personal accounts apart. Use local Ollama models or AI accounts you already have, with automatic failover when one hits its limit.&#13;
+&#13;
+Set the sign-in token below (at least 16 characters) and paste it on kwant's sign-in screen. kwant runs as uid 10001: if it cannot write to its data folder, run chown -R 10001:10001 /mnt/user/appdata/kwant from the Unraid terminal.</Overview>
+  <Category>Productivity: Tools: Other:</Category>
+  <WebUI>http://[IP]:[PORT:8799]</WebUI>
+  <Icon>https://raw.githubusercontent.com/alexsergivan/kwant/main/frontend/public/icons/icon-512.png</Icon>
+  <Config Name="WebUI Port" Target="8799" Default="8799" Mode="tcp" Description="Port for the kwant web UI" Type="Port" Display="always" Required="true" Mask="false">8799</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/kwant" Mode="rw" Description="Database, bots, chats and settings" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/kwant</Config>
+  <Config Name="Sign-in token" Target="KWNT_API_TOKEN" Default="" Mode="" Description="Token you paste on kwant's sign-in screen (at least 16 characters)" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Public address (optional)" Target="KWNT_ALLOWED_ORIGINS" Default="" Mode="" Description="Only if you open kwant through a domain or reverse proxy, e.g. https://kwant.example.com" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="HOME" Target="HOME" Default="/data/home" Mode="" Description="Home folder inside the container" Type="Variable" Display="advanced" Required="false" Mask="false">/data/home</Config>
+</Container>
